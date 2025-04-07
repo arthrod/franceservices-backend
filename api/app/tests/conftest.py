@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 import pytest
 import requests
 from fastapi.testclient import TestClient
+from security import safe_command
 
 os.environ["ENV"] = "unittest"
 from app.db.create_admin_user import get_or_create_admin_user
@@ -26,7 +27,7 @@ def start_mock_server(
     """Starts a mock server using subprocess.Popen and waits for it to be ready
     by polling a health check endpoint.
     """
-    process = subprocess.Popen(command, cwd=cwd)
+    process = safe_command.run(subprocess.Popen, command, cwd=cwd)
     try:
         end_time = time.time() + timeout
         while True:
