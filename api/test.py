@@ -5,6 +5,7 @@ import re
 import requests
 
 from pyalbert.config import FIRST_ADMIN_EMAIL, FIRST_ADMIN_PASSWORD
+from security import safe_requests
 
 url = "http://127.0.0.1:8000"
 
@@ -56,7 +57,7 @@ except KeyError:
 
 # Start Stream:
 data = {"stream_id": stream_id}
-response = requests.get(f"{url}/stream/{stream_id}/start", json=data, headers=headers, stream=True)
+response = safe_requests.get(f"{url}/stream/{stream_id}/start", json=data, headers=headers, stream=True)
 if not response.ok:
     error_detail = response.json().get("detail")
     print(f"Error: {error_detail}")
