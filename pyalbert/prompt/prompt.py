@@ -193,7 +193,7 @@ class PromptConfig(BaseModel):
             if not prompt.get("template_string"):
                 continue
             template_string = prompt["template_string"]
-            env = Environment(loader=BaseLoader())
+            env = Environment(loader=BaseLoader(), autoescape=True)
             variables = meta.find_undeclared_variables(env.parse(template_string))
             prompt["_template"] = env.from_string(template_string)
             prompt["variables"] = list(variables)
@@ -336,7 +336,7 @@ class Prompter:
                 template_string = f.read()
 
             if template.endswith(".jinja"):
-                env = Environment(loader=BaseLoader())
+                env = Environment(loader=BaseLoader(), autoescape=True)
                 t = env.from_string(template_string)
                 variables = meta.find_undeclared_variables(env.parse(template_string))
                 self.template = {
