@@ -10,8 +10,8 @@ url = "http://127.0.0.1:8000"
 
 # Sign In:
 response = requests.post(
-    f"{url}/sign_in", json={"email": FIRST_ADMIN_EMAIL, "password": FIRST_ADMIN_PASSWORD}
-)
+    f"{url}/sign_in", json={"email": FIRST_ADMIN_EMAIL, "password": FIRST_ADMIN_PASSWORD}, 
+timeout=60)
 try:
     token = response.json()["token"]
 except Exception:
@@ -36,7 +36,7 @@ data = {
     # "with_history": True,
 }
 # response = requests.post(f"{url}/stream/chat/1", json=data, headers=headers)
-response = requests.post(f"{url}/stream", json=data, headers=headers)
+response = requests.post(f"{url}/stream", json=data, headers=headers, timeout=60)
 if not response.ok:
     error_detail = response.json().get("detail")
     print(f"Error: {error_detail}")
@@ -56,7 +56,7 @@ except KeyError:
 
 # Start Stream:
 data = {"stream_id": stream_id}
-response = requests.get(f"{url}/stream/{stream_id}/start", json=data, headers=headers, stream=True)
+response = requests.get(f"{url}/stream/{stream_id}/start", json=data, headers=headers, stream=True, timeout=60)
 if not response.ok:
     error_detail = response.json().get("detail")
     print(f"Error: {error_detail}")

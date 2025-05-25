@@ -135,7 +135,7 @@ def check_url(
         if check_status_code:
             if urlparse(url).path:
                 try:
-                    response = r.get(url)
+                    response = r.get(url, timeout=60)
                     if response.status_code == 200:
                         url_out = url
                 except Exception:

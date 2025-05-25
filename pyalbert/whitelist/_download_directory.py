@@ -53,7 +53,7 @@ def download_directory(
         logger.debug(f"old files: {old_files}")
 
         logger.info(f"downloading {ressource} archive...")
-        url = requests.head(attributes["url"], allow_redirects=True).url
+        url = requests.head(attributes["url"], allow_redirects=True, timeout=60).url
         info = urlopen(url).info()
         file = info.get_filename() if info.get_filename() else os.path.basename(url)
 

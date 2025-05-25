@@ -222,7 +222,7 @@ class LlmClient:
         elif ALBERT_MODELS_API_KEY:
             headers = {"Authorization": f"Bearer {ALBERT_MODELS_API_KEY}"}
         url = f"{self.url}{path}"
-        response = requests.post(url, headers=headers, json=json_data, stream=stream)
+        response = requests.post(url, headers=headers, json=json_data, stream=stream, timeout=60)
         log_and_raise_for_status(response, "Albert API error")
 
         if stream:
@@ -265,7 +265,7 @@ class LlmClient:
         elif ALBERT_MODELS_API_KEY:
             headers = {"Authorization": f"Bearer {ALBERT_MODELS_API_KEY}"}
         url = f"{url}/{LLM_API_VER}{path}" if LLM_API_VER else f"{url}{path}"
-        response = requests.post(url, headers=headers, json=json_data)
+        response = requests.post(url, headers=headers, json=json_data, timeout=60)
         log_and_raise_for_status(response, "LLM API error")
         results = response.json()
         if openai_format:

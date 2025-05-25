@@ -61,7 +61,7 @@ class LlmClientV1:
         # Making the POST request to the API
         data = {"model": self.model, "messages": messages}
         data.update(sampling_params)
-        response = requests.post(self.endpoint, json=data, headers=headers)
+        response = requests.post(self.endpoint, json=data, headers=headers, timeout=60)
 
         if response.status_code == 200:
             return response.json()["choices"][0]["message"]["content"]

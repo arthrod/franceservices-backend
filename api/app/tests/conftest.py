@@ -34,8 +34,8 @@ def start_mock_server(
                 host = "localhost"
                 port = command[-1]
                 response = requests.get(
-                    f"http://{host}:{port}" + health_route, headers=health_headers
-                )
+                    f"http://{host}:{port}" + health_route, headers=health_headers, 
+                timeout=60)
                 if response.status_code == 200:
                     # Server is ready
                     break
