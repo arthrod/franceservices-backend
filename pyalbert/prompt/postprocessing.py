@@ -1,8 +1,7 @@
 import json
 import re
 from urllib.parse import urlparse
-
-import requests as r
+from security import safe_requests
 
 """
 This file contains all postprocessing functions.
@@ -135,7 +134,7 @@ def check_url(
         if check_status_code:
             if urlparse(url).path:
                 try:
-                    response = r.get(url)
+                    response = safe_requests.get(url)
                     if response.status_code == 200:
                         url_out = url
                 except Exception:

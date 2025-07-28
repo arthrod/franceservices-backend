@@ -8,6 +8,7 @@ from urllib.parse import urlparse
 import pytest
 import requests
 from fastapi.testclient import TestClient
+from security import safe_requests
 
 os.environ["ENV"] = "unittest"
 from app.db.create_admin_user import get_or_create_admin_user
@@ -33,7 +34,7 @@ def start_mock_server(
             try:
                 host = "localhost"
                 port = command[-1]
-                response = requests.get(
+                response = safe_requests.get(
                     f"http://{host}:{port}" + health_route, headers=health_headers
                 )
                 if response.status_code == 200:
